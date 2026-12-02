@@ -1,1 +1,1 @@
-sample_id,platform,url,collected_at,title_raw,sku,variant,model_year,first_reg_year,usage_km,price_cny,region,seller_type,condition,paperwork,status,notes
+sample_id,platform,url,collected_at,title_raw,sku,variant,model_year,first_owned_year,usage,usage_unit,price_cny,region,seller_type,condition,paperwork,status,notes

@@ -6,8 +6,8 @@ numeric column, and reports n / min / Q1 / median / Q3 / max / mean / sd / CV.
 
 Examples:
     python market_stats.py sample.csv --group variant --value price_cny
-    python market_stats.py sample.csv --group variant --bin usage_km=0,10000,20000,inf
-    python market_stats.py sample.csv --filter variant=公路版 --format json
+    python market_stats.py sample.csv --group variant --bin usage=0,10000,20000,inf
+    python market_stats.py sample.csv --filter variant=A --format json
 """
 
 from __future__ import annotations
