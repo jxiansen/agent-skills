@@ -11,6 +11,7 @@
 | `environment` | 查询当前 Windows 工作站的运行环境：操作系统、PowerShell、硬件、磁盘、工具链、WSL、Windows 服务、代理和配置路径 |
 | `powershell` | 在 Windows PowerShell 7 中写可靠命令：引号、编码、行尾、JSON 深度、路径、原生命令退出码 |
 | `agent-lessons` | 经验沉淀：记录踩坑、分类落点、定期蒸馏、淘汰过期规则 |
+| `market-research` | 通用商品行情调研：定义同一商品口径、采集挂价、按版本/里程分层、识别异常低价，输出可复现结论 |
 
 ## 结构
 
@@ -24,10 +25,22 @@ skills/
 │  ├─ SKILL.md
 │  └─ references/
 │     └─ recipes.md
-└─ agent-lessons/
+├─ agent-lessons/
+│  ├─ SKILL.md
+│  └─ references/
+│     └─ lessons.md
+└─ market-research/
    ├─ SKILL.md
-   └─ references/
-      └─ lessons.md
+   ├─ references/
+   │  ├─ playbook.md
+   │  ├─ data-schema.md
+   │  ├─ platform-notes.md
+   │  └─ cases/xiao600.md
+   ├─ assets/
+   │  ├─ template.csv
+   │  └─ xiao600-sample.csv
+   └─ scripts/
+      └─ market_stats.py
 ```
 
 ## 本地测试
@@ -39,6 +52,7 @@ pwsh -NoProfile -File .\skills\environment\scripts\env-info.ps1 -Section toolcha
 pwsh -NoProfile -File .\skills\environment\scripts\env-info.ps1 -Section services
 pwsh -NoProfile -File .\skills\environment\scripts\env-info.ps1 -Section services -Name spool
 pwsh -NoProfile -File .\skills\environment\scripts\env-info.ps1 -Section all -Format Text
+python .\skills\market-research\scripts\market_stats.py .\skills\market-research\assets\xiao600-sample.csv --group variant --bin usage_km=0,10000,20000,inf --value price_cny
 ```
 
 `-Section` 可取 `os`、`hardware`、`shell`、`toolchain`、`disk`、`wsl`、`network`、`config`、`services`、`all`，多个用逗号分隔。默认输出 JSON。
